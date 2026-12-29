@@ -2,6 +2,7 @@
 
 pub mod ai_versions;
 pub mod leftovers;
+pub mod projects;
 pub mod rules;
 
 use crate::{apps, fsutil, safety};
@@ -18,6 +19,7 @@ pub enum Cat {
     Logs,
     Browsers,
     Developer,
+    Projects,
     Ai,
     Leftovers,
     Trash,
@@ -122,8 +124,8 @@ struct Env<'a> {
     has_app: &'a (dyn Fn(&str) -> bool + Sync),
 }
 
-/// Scans the rule table, AI old versions, the generic ~/Library/Caches sweep,
-/// leftovers and the Trash.
+/// Scans the rule table, AI old versions, project build files, the generic ~/Library/Caches
+/// sweep, leftovers and the Trash.
 pub fn scan(home: &Path, running: &HashSet<String>, progress: impl Fn(&str) + Sync) -> Vec<CleanItem> {
     progress("Finding installed apps");
     let names = apps::installed_bundle_map(home);
@@ -189,6 +191,9 @@ fn scan_with(home: &Path, env: &Env, progress: impl Fn(&str) + Sync) -> Vec<Clea
     }
 
     pending.extend(ai_versions::scan(home));
+
+    progress("Looking for project build files");
+    pending.extend(projects::scan(home, &projects::open_files()));
 
     progress("Looking for leftovers of removed apps");
     for mut p in leftovers::scan(home, env.ids, env.has_app, SystemTime::now()) {

@@ -2,7 +2,7 @@
 
 A personal macOS cleaner (Tauri 2 + Rust) modeled on [Mole.app](https://github.com/tw93/Mole). Four tabs:
 
-- **Clean**: app caches, browser caches, developer and AI tool caches, old AI CLI versions, logs, leftovers of removed apps, and the Trash.
+- **Clean**: app caches, browser caches, developer and AI tool caches, old AI CLI versions, rebuildable project files in `~/src` (Cargo `target`, `node_modules`, `.svelte-kit`), logs, leftovers of removed apps, and the Trash.
 - **Apps**: uninstall apps together with their data in `~/Library`, and manage startup items (login items, launch agents and daemons).
 - **Optimize**: flush DNS, rebuild the QuickLook cache, clear old saved window states, remove broken background services and login items.
 - **Analyze**: drill down through a folder (default: your home folder) sorted by size, then reveal or trash what you find.

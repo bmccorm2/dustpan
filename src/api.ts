@@ -11,7 +11,7 @@ export interface ActionResult {
   bytes: number;
 }
 
-export type Cat = "appCaches" | "logs" | "browsers" | "developer" | "ai" | "leftovers" | "trash";
+export type Cat = "appCaches" | "logs" | "browsers" | "developer" | "projects" | "ai" | "leftovers" | "trash";
 
 export interface CleanItem {
   id: string;

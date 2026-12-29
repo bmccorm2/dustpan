@@ -7,6 +7,7 @@ const CATS: { id: Cat; label: string }[] = [
   { id: "appCaches", label: "App caches" },
   { id: "browsers", label: "Browsers" },
   { id: "developer", label: "Developer tools" },
+  { id: "projects", label: "Project build files" },
   { id: "ai", label: "AI tools" },
   { id: "logs", label: "Logs" },
   { id: "leftovers", label: "Leftovers" },
@@ -32,7 +33,7 @@ function renderIdle() {
       "div.center",
       {},
       el("h2", {}, "Clean up your Mac"),
-      el("p.dim", {}, "Finds caches, logs, developer and AI tool junk, leftovers of removed apps, and the Trash."),
+      el("p.dim", {}, "Finds caches, logs, developer and AI tool junk, rebuildable project files, leftovers of removed apps, and the Trash."),
       btn,
     ),
   );
