@@ -8,6 +8,10 @@ use std::path::{Path, PathBuf};
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
+/// The data volume. `/Users`, `/Applications` etc. are firmlinks into it, and it
+/// reports the same device id as `/`, so the device check alone counts it twice.
+const DATA_VOLUME: &str = "/System/Volumes/Data";
+
 #[derive(Default)]
 pub struct AnalyzeState(pub Mutex<Option<Scan>>);
 
@@ -59,6 +63,7 @@ pub fn scan(root: &Path, progress: impl Fn(Progress)) -> Result<Scan, String> {
         return Err("Not a folder".into());
     }
     let root_dev = root_meta.dev();
+    let skip_data = root != Path::new(DATA_VOLUME);
 
     let walk = jwalk::WalkDirGeneric::<((), Option<Meta>)>::new(root)
         .follow_links(false)
@@ -66,8 +71,9 @@ pub fn scan(root: &Path, progress: impl Fn(Progress)) -> Result<Scan, String> {
         .sort(false)
         .process_read_dir(move |_, _, _, children| {
             for c in children.iter_mut().flatten() {
-                let Ok(m) = std::fs::symlink_metadata(c.path()) else { continue };
-                if m.dev() != root_dev {
+                let p = c.path();
+                let Ok(m) = std::fs::symlink_metadata(&p) else { continue };
+                if m.dev() != root_dev || (skip_data && p == Path::new(DATA_VOLUME)) {
                     // Another volume mounted inside the tree: skip it entirely.
                     c.read_children_path = None;
                     continue;
@@ -258,6 +264,12 @@ mod tests {
     }
 
     #[test]
+    fn data_volume_not_counted_twice() {
+        let s = scan(Path::new("/System/Volumes"), |_| {}).unwrap();
+        assert!(s.dir_sizes.keys().all(|d| !d.starts_with(DATA_VOLUME)));
+    }
+
+    #[test]
     fn unreadable_counted() {
         let (_t, r) = tree();
         use std::os::unix::fs::PermissionsExt;
@@ -283,6 +295,16 @@ mod tests {
 
 #[cfg(test)]
 mod smoke {
+    #[test]
+    #[ignore]
+    fn real_root() {
+        let r = std::path::Path::new("/");
+        let s = super::scan(r, |_| {}).unwrap();
+        let l = super::list(&s, r).unwrap();
+        println!("total {}", l.total);
+        for e in l.entries.iter().take(8) { println!("{} {}", e.name, e.size); }
+    }
+
     #[test]
     #[ignore]
     fn real_home() {
