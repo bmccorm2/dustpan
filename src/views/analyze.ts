@@ -155,7 +155,7 @@ function render() {
       },
       el("span.kind-icon", { class: `k-${e.kind}` }, icon(KIND_ICON[e.kind])),
       el("span.entry-name", { title: e.name }, e.name),
-      el("span.bar", {}, el("span.bar-fill", { style: `width:${((e.size / max) * 100).toFixed(1)}%` })),
+      el("span.bar", {}, el("i", { style: `width:${((e.size / max) * 100).toFixed(1)}%` })),
       el("span.size", {}, formatBytes(e.size)),
     );
     body.append(row);
@@ -190,7 +190,7 @@ function openMenu(ev: MouseEvent, e: Entry) {
   closeMenu();
   const item = (label: string, fn: () => void) =>
     el(
-      "button.menu-item",
+      "button",
       {
         onclick: (x: Event) => {
           x.stopPropagation();
@@ -201,7 +201,7 @@ function openMenu(ev: MouseEvent, e: Entry) {
       label,
     );
   menu = el(
-    "div.popover.context-menu",
+    "div.menu.context-menu",
     { style: `left:${ev.clientX}px;top:${ev.clientY}px` },
     e.isDir ? item("Open", () => show(e.path)) : null,
     item("Reveal in Finder", () => api.reveal(e.path).catch(toastError)),

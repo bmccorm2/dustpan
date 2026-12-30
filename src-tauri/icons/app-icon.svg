@@ -5,16 +5,16 @@
       <stop offset="1" stop-color="#1f2227"/>
     </linearGradient>
     <linearGradient id="pan" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ff9a45"/>
-      <stop offset="1" stop-color="#e05f00"/>
+      <stop offset="0" stop-color="#b8324f"/>
+      <stop offset="1" stop-color="#7a1b2f"/>
     </linearGradient>
     <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#b84a00"/>
-      <stop offset="1" stop-color="#d45a00"/>
+      <stop offset="0" stop-color="#3f0d18"/>
+      <stop offset="1" stop-color="#561320"/>
     </linearGradient>
     <linearGradient id="handle" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#ffab66"/>
-      <stop offset="1" stop-color="#f06c00"/>
+      <stop offset="0" stop-color="#d4506c"/>
+      <stop offset="1" stop-color="#8e2238"/>
     </linearGradient>
     <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
       <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#000" flood-opacity="0.45"/>
@@ -34,7 +34,7 @@
     <!-- scoop floor -->
     <path d="M392 500 H632 Q648 500 654 515 L716 676 Q720 688 706 688 H318 Q304 688 308 676 L370 515 Q376 500 392 500 Z" fill="url(#floor)"/>
     <!-- front lip -->
-    <rect x="238" y="712" width="548" height="34" rx="17" fill="#ffb37a"/>
+    <rect x="238" y="712" width="548" height="34" rx="17" fill="#f4587a"/>
   </g>
 
   <!-- dust being swept in -->
@@ -45,8 +45,8 @@
   </g>
 
   <!-- sparkles -->
-  <g fill="#00b9e4">
+  <g fill="#7fb8d0">
     <path d="M736 250 Q746 304 800 314 Q746 324 736 378 Q726 324 672 314 Q726 304 736 250 Z"/>
-    <path d="M806 404 Q811 432 839 437 Q811 442 806 470 Q801 442 773 437 Q801 432 806 404 Z" fill="#7fdcf2"/>
+    <path d="M806 404 Q811 432 839 437 Q811 442 806 470 Q801 442 773 437 Q801 432 806 404 Z" fill="#b9dbe8"/>
   </g>
 </svg>

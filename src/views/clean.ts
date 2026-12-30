@@ -153,7 +153,7 @@ function section(cat: Cat, label: string, catItems: CleanItem[], onChange: () =>
     chev,
     all,
     el("span.section-title", {}, label),
-    el("span.dim", {}, `${catItems.length}`),
+    el("span.count", {}, `${catItems.length}`),
     el("span.spacer"),
     el("span.size", {}, formatBytes(sum)),
   );
@@ -193,7 +193,7 @@ function itemRow(i: CleanItem, onChange: () => void): HTMLElement {
     el("label.item-label", {}, cb, el("span", {}, i.label)),
     i.blockedReason ? el("span.reason", {}, i.blockedReason) : null,
     el("span.spacer"),
-    el("span.dim.count", {}, i.paths.length === 1 ? "" : `${i.paths.length} items`),
+    el("span.dim.item-count", {}, i.paths.length === 1 ? "" : `${i.paths.length} items`),
     el("span.size", {}, formatBytes(i.size)),
   );
   return el("div", {}, row, paths);
@@ -226,7 +226,7 @@ async function clean(btn: HTMLButtonElement) {
       ? el("p.text-error", {}, `Trash (${formatBytes(emptying.size)}) is selected: this permanently deletes everything in the Trash.`)
       : null,
   );
-  const ok = await confirmDialog({ title: "Clean selected items", message: msg, confirmLabel: "Move to Trash" });
+  const ok = await confirmDialog({ title: "Clean selected items", message: msg, confirmLabel: "Move to Trash", danger: !!emptying });
   if (!ok) return;
   await busy(btn, async () => {
     const paths = toTrash.flatMap((i) => i.paths);
@@ -244,7 +244,7 @@ async function renderDone(res: ActionResult, emptied: ActionResult | null) {
     { hidden: true },
     failed.map((f) => el("div.fail", {}, el("span.mono", { title: f.path }, f.path), el("span.text-error", {}, f.reason))),
   );
-  const emptyBtn = el("button.btn", { onclick: () => emptyTrash(emptyBtn) }, icon(Trash2), "Empty Trash");
+  const emptyBtn = el("button.btn.danger", { onclick: () => emptyTrash(emptyBtn) }, icon(Trash2), "Empty Trash");
   const view = el(
     "div.center.done",
     {},
@@ -280,6 +280,7 @@ async function emptyTrash(btn: HTMLButtonElement) {
     title: "Empty Trash",
     message: "This permanently deletes everything in the Trash.",
     confirmLabel: "Empty Trash",
+    danger: true,
   });
   if (!ok) return;
   await busy(btn, async () => {

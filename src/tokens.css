@@ -1,0 +1,48 @@
+/* Color tokens and palettes. Imported by theme.css, and directly by pi-desktop (src/styles.css). Tokens only: no element or class rules. */
+:root {
+  /* Follows the OS by default. Force one with <html data-theme="dark|light">.
+     light-dark(LIGHT, DARK) needs Chrome 123+, Safari 17.5+, Firefox 120+. */
+  color-scheme: light dark;
+  --bg: light-dark(#ffffff, #1f2227);
+  --bg-sidebar: light-dark(#f4f5f7, #282b32);
+  --bg-elev: light-dark(#e9ebef, #30333b);
+  --border: light-dark(#d5d8de, #393d47);
+  --text: light-dark(#1f2227, #d4d6d9);
+  --text-dim: light-dark(#5f636b, #9c9ea3);
+  --text-faint: light-dark(#80848c, #6b6e75);
+  /* Main color. Default palette: oxblood. accent is a FILL (white text on it); too dark for text or thin lines in dark mode. */
+  --accent: #641626;
+  --accent-line: light-dark(#a63a4e, #f4587a);
+  --accent-edge: light-dark(var(--accent), color-mix(in srgb, var(--accent-line) 60%, var(--accent)));
+  --selected: light-dark(color-mix(in srgb, var(--accent) 14%, var(--bg-elev)), color-mix(in srgb, var(--accent) 65%, var(--bg-elev)));
+  --callout: light-dark(color-mix(in srgb, var(--accent) 9%, var(--bg)), color-mix(in srgb, var(--accent-line) 11%, var(--bg-elev)));
+  /* Second color: cerulean, same in every palette. */
+  --accent-2: #1f5f7a;
+  --accent-2-text: light-dark(#1f5f7a, #7fb8d0);
+  --tag: light-dark(color-mix(in srgb, var(--accent-2) 13%, var(--bg)), color-mix(in srgb, var(--accent-2) 40%, var(--bg)));
+  /* Switch when on: steel, with a lighter edge so the shape shows on dark rows. */
+  --switch: light-dark(#3d424b, #686c75);
+  --switch-edge: light-dark(#3d424b, #9c9ea3);
+  --warn: light-dark(#946200, #d9a94a);
+  --running: light-dark(#1d66d0, #4d9fff);
+  --ok: light-dark(#3b7a1e, #559440);
+  --error: light-dark(#b42318, #eb9e9b);
+  --error-border: #d63d36;
+  --hairline: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.05));
+  --backdrop: light-dark(rgb(0 0 0 / 0.3), rgb(0 0 0 / 0.5));
+  --shadow-popover: 0 6px 20px light-dark(rgb(0 0 0 / 0.12), rgb(0 0 0 / 0.4));
+  --shadow-tooltip: 0 4px 12px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.35));
+  --banner-text: light-dark(#1e3a8a, #bfdbfe);
+  --banner-bg: light-dark(#dbeafe, #172554);
+  --banner-border: #2563eb;
+  --mono: ui-monospace, Menlo, monospace;
+}
+
+/* Second palette: <html data-palette="blackcurrant"> */
+:root[data-palette="blackcurrant"] {
+  --accent: #4d1d60;
+  --accent-line: light-dark(#8a4fa3, #c86bea);
+}
+
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }

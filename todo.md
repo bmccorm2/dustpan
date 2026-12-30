@@ -8,7 +8,7 @@ Build **MoleSweep**, a personal macOS cleaner app (Tauri 2 + Rust) that copies f
 - `~/src/mole` is empty except for this file and is **not** a git repo yet (task 1 creates it).
 - Stack (same as `~/src/pi-desktop`, use it as the reference project for structure, `vite.config.ts`, `tsconfig.json`, `src-tauri/Cargo.toml` release profile and `scripts/deploy.sh`):
   - Tauri 2, Rust edition 2024, frontend = **vanilla TypeScript + Vite** (no framework), package manager **bun**, icons from the `lucide` npm package (`import { createElement, Trash2 } from "lucide"`).
-  - Theme: copy `/Users/bryan/.pi/agent/skills/dark-theme/theme.css` to `src/theme.css` and import it first. Read `/Users/bryan/.pi/agent/skills/dark-theme/SKILL.md` and follow it (Open Sans via `@fontsource-variable/open-sans`, 13px density, tangerine accent). Set `<html data-theme="dark">`.
+  - Theme: copy `/Users/bryan/.pi/agent/skills/dark-theme/theme.css` and `tokens.css` to `src/` and import `theme.css` first. Read `/Users/bryan/.pi/agent/skills/dark-theme/SKILL.md` and follow it (Open Sans via `@fontsource-variable/open-sans`, 13px density, oxblood + cerulean). Set `<html data-theme="dark">`.
 - Commands:
   - Dev: `bun run tauri dev`
   - Frontend typecheck/build: `bun run build`

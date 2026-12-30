@@ -151,7 +151,7 @@ function renderDetail(a: AppInfo, leftovers: Leftover[]) {
     return el(
       "div.item",
       {},
-      el("label.item-label", {}, cb, el("span.kind", {}, kind), el("span.mono", { title: path }, label)),
+      el("label.item-label", {}, cb, el("span.tag.kind", {}, kind), el("span.mono", { title: path }, label)),
       el("span.spacer"),
       el("button.icon-btn", { title: "Reveal in Finder", onclick: () => api.reveal(path).catch(toastError) }, icon(FolderSearch)),
       el("span.size", {}, formatBytes(size)),

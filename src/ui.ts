@@ -81,7 +81,7 @@ export function confirmDialog(opts: {
       dlg.remove();
       resolve(v);
     };
-    const ok = el("button.btn.primary", { onclick: () => done(true) }, opts.confirmLabel);
+    const ok = el("button.btn", { class: opts.danger ? "danger" : "primary", onclick: () => done(true) }, opts.confirmLabel);
     dlg.append(
       el("h3", {}, opts.title),
       el("div.confirm-body", {}, opts.message),
